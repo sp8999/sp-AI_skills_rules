@@ -1,5 +1,5 @@
 ---
-name: safe-dependency-update
+name: sp-safe-dependency-update
 description: >-
   任意の言語・パッケージマネージャ（Node/JS/TS/React/Vite・Rust・Python・Go・PHP等）において、
   脆弱性（CVE/GHSA）対応、軽量サプライチェーン点検、古い依存パッケージの安全な段階的アップデート、未使用依存の棚卸しを行うスキル。
