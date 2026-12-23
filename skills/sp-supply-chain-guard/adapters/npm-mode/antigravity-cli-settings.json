@@ -1,0 +1,47 @@
+{
+  "agentMode": "",
+  "toolPermission": "request-review",
+  "enableTerminalSandbox": true,
+  "allowNonWorkspaceAccess": false,
+  "permissions": {
+    "deny": [
+      "command(regex:(?i).*skills\\s+add.*)",
+      "command(regex:(?i)(^|[\\r\\n;&|(`]\\s*|(^|[\\r\\n;&|(`]\\s*)([a-z_]\\w*=[^\\s;&|]+\\s+)+|\\b(cmd|powershell|pwsh|sh|bash|zsh|wsl|env|nohup)(\\.exe)?\\s+([^\\n]*[\\s'\"])?)['\"]?([\\w.:\\\\/-]+[\\\\/])?(npx|pnpx|yarn|bun|bunx|uvx|pipx|deno|corepack)(\\.cmd|\\.exe|\\.ps1)?(\\s|$|['\"\\r\\n;|&)]))",
+      "command(regex:(?i)(^|[\\r\\n;&|(`]\\s*|(^|[\\r\\n;&|(`]\\s*)([a-z_]\\w*=[^\\s;&|]+\\s+)+|\\b(cmd|powershell|pwsh|sh|bash|zsh|wsl|env|nohup)(\\.exe)?\\s+([^\\n]*[\\s'\"])?)['\"]?([\\w.:\\\\/-]+[\\\\/])?pnpm(\\.cmd|\\.exe|\\.ps1)?\\s+([^\\n;|&]*\\s+)?(dlx|create)(\\s|$|['\"\\r\\n;|&)]))",
+      "command(regex:(?i)(^|[\\r\\n;&|(`]\\s*|(^|[\\r\\n;&|(`]\\s*)([a-z_]\\w*=[^\\s;&|]+\\s+)+|\\b(cmd|powershell|pwsh|sh|bash|zsh|wsl|env|nohup)(\\.exe)?\\s+([^\\n]*[\\s'\"])?)['\"]?([\\w.:\\\\/-]+[\\\\/])?npm(\\.cmd|\\.exe|\\.ps1)?\\s+([^\\n;|&]*\\s+)?(create(\\s|$|['\"\\r\\n;|&)])|(init|innit)\\s+(?!(-y|--yes)(\\s|$|['\"\\r\\n;|&)]))\\S))",
+      "command(regex:(?i)(^|[\\r\\n;&|(`]\\s*|(^|[\\r\\n;&|(`]\\s*)([a-z_]\\w*=[^\\s;&|]+\\s+)+|\\b(cmd|powershell|pwsh|sh|bash|zsh|wsl|env|nohup)(\\.exe)?\\s+([^\\n]*[\\s'\"])?)['\"]?([\\w.:\\\\/-]+[\\\\/])?(curl|wget|iwr|irm|iex|invoke-webrequest|invoke-restmethod|invoke-expression|start-bitstransfer|bitsadmin|certutil|mshta)(\\.exe)?(\\s|$|['\"\\r\\n;|&)]))",
+      "command(regex:(?i)\\b(powershell|pwsh)(\\.exe)?\\b[^\\n]*\\s[-/](e|ec|en[a-z]*)(\\s|$|['\"\\r\\n;|&)]))",
+      "read_file(__HOME__/.ssh)",
+      "read_file(__HOME__/.aws)",
+      "read_file(__HOME__/.npmrc)",
+      "read_file(__HOME__/.git-credentials)",
+      "read_file(__HOME__/.netrc)",
+      "read_file(__HOME__/.pypirc)",
+      "read_file(__HOME__/.cargo/credentials.toml)",
+      "read_file(__HOME__/.config/gh)",
+      "read_file(__HOME__/.kube)",
+      "read_file(__HOME__/.docker)",
+      "read_file(__HOME__/.gnupg)",
+      "read_file(__HOME__/.config/gcloud)",
+      "write_file(__HOME__/.ssh)",
+      "write_file(__HOME__/.aws)",
+      "write_file(__HOME__/.npmrc)",
+      "write_file(__HOME__/.git-credentials)",
+      "write_file(__HOME__/.netrc)",
+      "write_file(__HOME__/.pypirc)",
+      "write_file(__HOME__/.cargo/credentials.toml)",
+      "write_file(__HOME__/.config/gh)",
+      "write_file(__HOME__/.kube)",
+      "write_file(__HOME__/.docker)",
+      "write_file(__HOME__/.gnupg)",
+      "write_file(__HOME__/.config/gcloud)"
+    ],
+    "ask": [
+      "command(regex:(?i)(^|[\\r\\n;&|(`]\\s*|(^|[\\r\\n;&|(`]\\s*)([a-z_]\\w*=[^\\s;&|]+\\s+)+|\\b(cmd|powershell|pwsh|sh|bash|zsh|wsl|env|nohup)(\\.exe)?\\s+([^\\n]*[\\s'\"])?)['\"]?([\\w.:\\\\/-]+[\\\\/])?npm(\\.cmd|\\.exe|\\.ps1)?\\s+([^\\n;|&]*\\s+)?(ci|install|i|add|update|up|exec|x|init|innit)(\\s|$|['\"\\r\\n;|&)]))",
+      "mcp(*)",
+      "read_url(*)",
+      "execute_url(*)",
+      "unsandboxed(*)"
+    ]
+  }
+}

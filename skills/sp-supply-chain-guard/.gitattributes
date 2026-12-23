@@ -1,0 +1,3 @@
+# Preserve LF line endings across platforms so SHA256SUMS byte verification
+# succeeds identically after `git clone` on Windows, macOS, and Linux.
+* text=auto eol=lf

@@ -1,0 +1,38 @@
+# Merge into ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml) on Codex builds
+# supporting Permission Profiles. Do NOT combine `default_permissions` with legacy `sandbox_mode`
+# in the same config file — use this profile instead of `codex-config.toml` when supported.
+approval_policy = "on-request"
+default_permissions = "supply-chain-guard"
+
+[permissions.supply-chain-guard]
+description = "Workspace-write with network disabled and credential/browser paths denied"
+extends = ":workspace"
+
+[permissions.supply-chain-guard.filesystem]
+"~/.ssh" = "deny"
+"~/.aws" = "deny"
+"~/.npmrc" = "deny"
+"~/.git-credentials" = "deny"
+"~/.netrc" = "deny"
+"~/.pypirc" = "deny"
+"~/.cargo" = "deny"
+"~/.config/gh" = "deny"
+"~/.kube" = "deny"
+"~/.docker" = "deny"
+"~/.gnupg" = "deny"
+"~/.config/gcloud" = "deny"
+"~/.config/google-chrome" = "deny"
+"~/.config/chromium" = "deny"
+"~/.mozilla/firefox" = "deny"
+"~/AppData/Local/Google/Chrome/User Data" = "deny"
+"~/AppData/Local/Microsoft/Edge/User Data" = "deny"
+"~/AppData/Roaming/Mozilla/Firefox/Profiles" = "deny"
+"~/Library/Application Support/Google/Chrome" = "deny"
+"~/Library/Application Support/Microsoft Edge" = "deny"
+"~/Library/Application Support/Firefox/Profiles" = "deny"
+"~/Library/Safari" = "deny"
+"~/Library/Cookies" = "deny"
+"~/Library/Keychains" = "deny"
+
+[permissions.supply-chain-guard.network]
+enabled = false

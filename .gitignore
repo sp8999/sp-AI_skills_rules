@@ -1,5 +1,6 @@
 # ローカル専用ドキュメント
 docs/
+Docs/
 
 # OS 生成ファイル
 .DS_Store

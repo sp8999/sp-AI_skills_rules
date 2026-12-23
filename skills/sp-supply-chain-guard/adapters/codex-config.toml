@@ -1,0 +1,7 @@
+# Merge into ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
+# Keep existing model/provider settings.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false

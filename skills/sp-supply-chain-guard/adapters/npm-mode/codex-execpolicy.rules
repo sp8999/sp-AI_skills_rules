@@ -1,0 +1,61 @@
+# Copy to ~/.codex/rules/sp-supply-chain-guard.rules (Windows: %USERPROFILE%\.codex\rules\sp-supply-chain-guard.rules).
+# Enforces command-level hard denials ("forbidden") and prompts ("prompt") in Codex CLI (npm mode).
+# Never use `decision = "allow"` here because Codex runs execpolicy `allow` commands outside the sandbox.
+
+prefix_rule(
+    pattern = ["skills", "add"],
+    decision = "forbidden",
+    justification = "External skill installation is blocked by sp-supply-chain-guard.",
+)
+
+prefix_rule(
+    pattern = [[
+        "npx", "npx.cmd", "npx.exe", "npx.ps1",
+        "pnpx", "pnpx.cmd", "pnpx.exe", "pnpx.ps1",
+        "yarn", "yarn.cmd", "yarn.ps1",
+        "bun", "bun.exe",
+        "bunx", "bunx.exe",
+        "uvx", "pipx", "deno",
+        "corepack", "corepack.cmd", "corepack.ps1",
+    ]],
+    decision = "forbidden",
+    justification = "Ephemeral package runners and non-npm package managers are blocked in npm mode.",
+)
+
+prefix_rule(
+    pattern = [["pnpm", "pnpm.cmd", "pnpm.exe", "pnpm.ps1"], ["dlx", "create"]],
+    decision = "forbidden",
+    justification = "pnpm dlx and pnpm create execute unpinned remote packages.",
+)
+
+prefix_rule(
+    pattern = [["npm", "npm.cmd", "npm.exe", "npm.ps1"], "create"],
+    decision = "forbidden",
+    justification = "npm create downloads and executes external initializer packages.",
+)
+
+prefix_rule(
+    pattern = [[
+        "curl", "curl.exe",
+        "wget", "wget.exe",
+        "iwr", "IWR",
+        "irm", "IRM",
+        "iex", "IEX",
+        "Invoke-WebRequest", "invoke-webrequest",
+        "Invoke-RestMethod", "invoke-restmethod",
+        "Invoke-Expression", "invoke-expression",
+        "Start-BitsTransfer", "start-bitstransfer",
+        "bitsadmin", "bitsadmin.exe",
+        "certutil", "certutil.exe",
+        "mshta", "mshta.exe",
+        "wsl", "wsl.exe",
+    ]],
+    decision = "forbidden",
+    justification = "Direct shell downloaders, LOLBins, and Invoke-Expression are blocked.",
+)
+
+prefix_rule(
+    pattern = [["npm", "npm.cmd", "npm.exe", "npm.ps1"], ["ci", "install", "i", "add", "update", "up", "exec", "x", "init", "innit"]],
+    decision = "prompt",
+    justification = "Dependency installs and npm init/exec require explicit user review.",
+)
